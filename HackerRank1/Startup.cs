@@ -75,15 +75,14 @@ namespace LibraryService.WebAPI
             services.AddTransient<IBooksService,  BooksService>();
             services.AddTransient<IFraudService, FraudService>();
 
-            services.AddDbContextPool<LibraryContext>(options =>
+            services.AddDbContext<LibraryContext>(options =>
                 options.UseNpgsql(Configuration.GetConnectionString("DefaultConnection"), npgsqlOptions =>
                 {
                     npgsqlOptions.EnableRetryOnFailure(
                         maxRetryCount: 1,
                         maxRetryDelay: TimeSpan.FromSeconds(5),
                         errorCodesToAdd: null);
-                }),
-                poolSize: 20);
+                }));
 
             services.AddControllers();
 
