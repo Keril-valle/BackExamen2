@@ -101,8 +101,7 @@ namespace LibraryService.WebAPI
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
-            if (env.IsDevelopment())
-            {
+
                 app.UseDeveloperExceptionPage();
 
 
@@ -114,8 +113,7 @@ namespace LibraryService.WebAPI
                 {
                     c.SwaggerEndpoint("/swagger/v1/swagger.json", "LibraryService API v1");
                 });
-            }
-
+            
 
 
             using (var scope = app.ApplicationServices.CreateScope())
