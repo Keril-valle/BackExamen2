@@ -65,7 +65,7 @@ namespace LibraryService.WebAPI
 
             // 5. Configurar CORS para el FE (Vite dev server)
             services.AddCors(o => o.AddPolicy("Frontend", p => p
-                .WithOrigins("https://kerilexamen2.netlify.app")
+                .WithOrigins("https://examenkeril2.netlify.app")
                 .AllowAnyHeader()
                 .AllowAnyMethod()));
 
