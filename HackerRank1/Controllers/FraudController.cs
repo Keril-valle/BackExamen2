@@ -24,7 +24,8 @@ namespace LibraryService.WebAPI.Controllers
             return Ok(frauds);
         }
 
-        // POST: api/fraud
+        
+
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateFraudDto dto)
         {

@@ -38,8 +38,13 @@ namespace LibraryService.WebAPI.Controllers
         [HttpPost]        
         public async Task<IActionResult> Add(Library l)
         {
+            if (l == null || string.IsNullOrWhiteSpace(l.Name))
+            {
+                return BadRequest(new { message = "El nombre de la biblioteca es obligatorio." });
+            }
+
             await _librariesService.Add(l);
-            return Ok(l);
+            return CreatedAtAction(nameof(Get), new { libraryId = l.Id }, l);
         }
 
         [HttpPut("{libraryId}")]
@@ -53,6 +58,15 @@ namespace LibraryService.WebAPI.Controllers
             return NoContent();
         }
 
-        // Implement the DELETE method below
+        [HttpDelete("{libraryId}")]
+        public async Task<IActionResult> Delete(int libraryId)
+        {
+            var library = (await _librariesService.Get(new[] { libraryId })).FirstOrDefault();
+            if (library == null)
+                return NotFound();
+
+            await _librariesService.Delete(library);
+            return NoContent();
+        }
     }
 }
